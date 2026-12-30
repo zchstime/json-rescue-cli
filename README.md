@@ -36,6 +36,19 @@ json-rescue examples/broken.json --output repaired.json --audit audit.md
 
 Try the safe synthetic data under [`examples/`](examples/) or run `json-rescue --help` for every option.
 
+## JSON Lines
+
+```bash
+json-rescue records.jsonl --jsonl -o repaired.jsonl --audit audit.md
+```
+
+With `--jsonl`, each UTF-8 input line is a separate record. The output has one
+JSON value per line, in input order. The audit identifies repairs by their
+one-based source line. If any record cannot be repaired (including a blank
+line), the command reports the affected lines on stderr and exits with status
+2 without writing partial results or replacing the output or audit file.
+Leave off `--jsonl` for a single document spanning multiple lines.
+
 ## How it works
 
 ```text
